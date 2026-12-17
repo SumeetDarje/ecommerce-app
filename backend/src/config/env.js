@@ -20,6 +20,12 @@ const envSchema = z
     DB_PASSWORD: z.string().optional(),
     DB_SSL: z.enum(['true', 'false']).default('false'),
     DB_POOL_MAX: z.coerce.number().int().min(1).max(50).default(10),
+
+    JWT_ACCESS_SECRET: z.string().min(32, 'must be at least 32 characters'),
+    JWT_ACCESS_EXPIRES: z.string().default('15m'),
+    REFRESH_TOKEN_DAYS: z.coerce.number().int().min(1).max(90).default(7),
+    BCRYPT_ROUNDS: z.coerce.number().int().min(10).max(15).default(12),
+    COOKIE_SAMESITE: z.enum(['lax', 'strict', 'none']).default('lax'),
   })
   .refine((e) => e.DATABASE_URL || e.DB_PASSWORD, {
     message: 'Set either DATABASE_URL or DB_PASSWORD',
@@ -37,10 +43,11 @@ if (!parsed.success) {
 }
 
 const env = parsed.data;
+const isProd = env.NODE_ENV === 'production';
 
 export const config = Object.freeze({
   env: env.NODE_ENV,
-  isProd: env.NODE_ENV === 'production',
+  isProd,
   port: env.PORT,
   clientUrl: env.CLIENT_URL,
   db: Object.freeze({
@@ -52,5 +59,15 @@ export const config = Object.freeze({
     password: env.DB_PASSWORD,
     ssl: env.DB_SSL === 'true',
     poolMax: env.DB_POOL_MAX,
+  }),
+  jwt: Object.freeze({
+    accessSecret: env.JWT_ACCESS_SECRET,
+    accessExpires: env.JWT_ACCESS_EXPIRES,
+    refreshDays: env.REFRESH_TOKEN_DAYS,
+  }),
+  bcryptRounds: env.BCRYPT_ROUNDS,
+  cookie: Object.freeze({
+    secure: isProd, // HTTPS-only in production
+    sameSite: env.COOKIE_SAMESITE,
   }),
 });

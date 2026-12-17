@@ -66,7 +66,7 @@ export const errorHandler = (err, req, res, next) => {
   }
 
   const body = { success: false, message: apiError.message };
-  if (apiError.errors) body.errors = apiError.errors;
+  if (apiError.errors) body.code = apiError.code;
   if (!config.isProd && statusCode >= 500) {
     body.stack = err.stack;
     if (apiError.constraint) body.constraint = apiError.constraint;
