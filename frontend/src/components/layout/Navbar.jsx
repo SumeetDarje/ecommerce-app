@@ -10,6 +10,7 @@ const links = [
   { to: '/shop', label: 'Shop' },
   { to: '/about', label: 'About' },
   { to: '/contact', label: 'Contact' },
+  { to: '/categories', label: 'Categories' },
 ];
 
 const desktopLink = ({ isActive }) =>

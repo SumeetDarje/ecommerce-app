@@ -1,17 +1,16 @@
 import { Router } from 'express';
 import authRoutes from './auth.routes.js';
-import { authenticate, requireAdmin } from '../middleware/auth.js';
-import { sendSuccess } from '../utils/apiResponse.js';
+import categoryRoutes from './category.routes.js';
+import productRoutes from './product.routes.js';
+import adminRoutes from './admin.routes.js';
 
 const router = Router();
 
 router.use('/auth', authRoutes);
+router.use('/categories', categoryRoutes);
+router.use('/products', productRoutes);
+router.use('/admin', adminRoutes);
 
-// TEMPORARY: proves admin middleware works. Real admin routes come in Stage 7+.
-router.get('/admin/ping', authenticate, requireAdmin, (req, res) =>
-  sendSuccess(res, { admin: req.user.email }, 'Admin access granted')
-);
-
-// Stage 7:  router.use('/products', productRoutes);
+// Stage 8:  router.use('/cart', cartRoutes);
 
 export default router;

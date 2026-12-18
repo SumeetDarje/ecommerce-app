@@ -1,9 +1,12 @@
 import { Link, NavLink, Outlet } from 'react-router-dom';
-import { LayoutDashboard, Store } from 'lucide-react';
+import { LayoutDashboard, Store , Package, Tags } from 'lucide-react';
 import useAuth from '../hooks/useAuth.js';
 
-const adminLinks = [{ to: '/admin', label: 'Dashboard', icon: LayoutDashboard, end: true }];
-// Stage 7+ adds: Products, Categories, Orders, Users, Customization...
+const adminLinks = [
+  { to: '/admin', label: 'Dashboard', icon: LayoutDashboard, end: true },
+  { to: '/admin/products', label: 'Products', icon: Package },
+  { to: '/admin/categories', label: 'Categories', icon: Tags },
+];
 
 export default function AdminLayout() {
   const { user } = useAuth();

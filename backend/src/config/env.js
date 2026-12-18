@@ -26,6 +26,10 @@ const envSchema = z
     REFRESH_TOKEN_DAYS: z.coerce.number().int().min(1).max(90).default(7),
     BCRYPT_ROUNDS: z.coerce.number().int().min(10).max(15).default(12),
     COOKIE_SAMESITE: z.enum(['lax', 'strict', 'none']).default('lax'),
+    //Image Cloudinary
+    CLOUDINARY_CLOUD_NAME: z.string().optional(),
+    CLOUDINARY_API_KEY: z.string().optional(),
+    CLOUDINARY_API_SECRET: z.string().optional(),
   })
   .refine((e) => e.DATABASE_URL || e.DB_PASSWORD, {
     message: 'Set either DATABASE_URL or DB_PASSWORD',
@@ -69,5 +73,14 @@ export const config = Object.freeze({
   cookie: Object.freeze({
     secure: isProd, // HTTPS-only in production
     sameSite: env.COOKIE_SAMESITE,
+  }),
+  // Image Cloudinary
+  cloudinary: Object.freeze({
+    cloudName: env.CLOUDINARY_CLOUD_NAME,
+    apiKey: env.CLOUDINARY_API_KEY,
+    apiSecret: env.CLOUDINARY_API_SECRET,
+    enabled: Boolean(
+      env.CLOUDINARY_CLOUD_NAME && env.CLOUDINARY_API_KEY && env.CLOUDINARY_API_SECRET
+    ),
   }),
 });
