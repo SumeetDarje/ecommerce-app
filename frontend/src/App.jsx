@@ -1,20 +1,23 @@
-import { useEffect, useState } from 'react';
-import axios from 'axios';
+import { BrowserRouter } from 'react-router-dom';
+import { Toaster } from 'react-hot-toast';
+import { MotionConfig } from 'framer-motion';
+import ErrorBoundary from './components/common/ErrorBoundary.jsx';
+import AuthProvider from './context/AuthProvider.jsx';
+import AppRoutes from './routes/AppRoutes.jsx';
 
 export default function App() {
-  const [status, setStatus] = useState('Checking API...');
-
-  useEffect(() => {
-    axios
-      .get('/api/health')
-      .then((res) => setStatus(res.data.message))
-      .catch(() => setStatus('API not reachable'));
-  }, []);
-
   return (
-    <div className="min-h-screen flex flex-col items-center justify-center bg-slate-900 text-white gap-3">
-      <h1 className="text-4xl font-bold">E-Commerce App</h1>
-      <p className="text-emerald-400">Backend status: {status}</p>
-    </div>
+    <ErrorBoundary>
+      {/* reducedMotion="user": animations are skipped for people who enable
+          "reduce motion" in their OS settings */}
+      <MotionConfig reducedMotion="user">
+        <BrowserRouter>
+          <AuthProvider>
+            <AppRoutes />
+            <Toaster position="top-right" toastOptions={{ duration: 4000 }} />
+          </AuthProvider>
+        </BrowserRouter>
+      </MotionConfig>
+    </ErrorBoundary>
   );
 }
